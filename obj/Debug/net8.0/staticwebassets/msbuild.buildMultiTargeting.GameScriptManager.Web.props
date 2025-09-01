@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/GameScriptManager.Web.props" />
+</Project>

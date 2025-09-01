@@ -1,0 +1,44 @@
+@model GameScriptManager.Web.ViewModels.LineViewModel
+
+@{
+    ViewData["Title"] = "One Line Mode";
+    var prevIdx = Model.Index - 1;
+    if (prevIdx < 0) prevIdx = 0;
+
+    var nextIdx = Model.Index + 1;
+    if (nextIdx >= Model.Count) nextIdx = Model.Count - 1;
+
+    var atStart = Model.Index == 0;
+    var atEnd = Model.Index == Model.Count - 1;
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+
+<div class="mb-3">
+    <a class="btn btn-outline-secondary" href="/script">Switch to Full Script View</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Paragraph @(Model.Index + 1) of @Model.Count</span>
+        @if (Model.Current is not null)
+        {
+            <span class="badge bg-primary">Story #@Model.Current.Number</span>
+        }
+    </div>
+    <div class="card-body">
+        @if (Model.Current is null)
+        {
+            <p>No content.</p>
+        }
+        else
+        {
+            <p class="lead mb-0">@Model.Current.Text</p>
+        }
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a class="btn btn-secondary @(atStart ? "disabled" : "")" href="/script/line?i=@prevIdx">⏮️ Previous</a>
+    <a class="btn btn-primary @(atEnd ? "disabled" : "")" href="/script/line?i=@nextIdx">▶️ Next</a>
+</div>

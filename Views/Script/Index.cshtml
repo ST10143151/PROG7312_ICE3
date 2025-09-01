@@ -1,0 +1,19 @@
+@model GameScriptManager.Web.ViewModels.FullScriptViewModel
+
+<div class="mb-3">
+    <a class="btn btn-secondary" href="/script/line">Switch to One Line Mode</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <pre class="mb-0">@Model.Combined</pre>
+    </div>
+</div>
+
+<h3>Ordered List</h3>
+<ol>
+@foreach(var n in Model.OrderedNodes)
+{
+    <li>@n.Number - @n.Text</li>
+}
+</ol>
